@@ -1,0 +1,1639 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LoopScout API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routes/generate": {
+      "post": {
+        "summary": "Generate Routes",
+        "operationId": "generate_routes_v1_routes_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateRouteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateRouteResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/provider/quota": {
+      "get": {
+        "summary": "Provider Quota Status",
+        "operationId": "provider_quota_status_v1_provider_quota_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderQuotaStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/locations/search": {
+      "get": {
+        "summary": "Search Locations",
+        "operationId": "search_locations_v1_locations_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 120,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 8,
+              "minimum": 1,
+              "default": 5,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "proximity_lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 90,
+                  "minimum": -90
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Proximity Lat"
+            }
+          },
+          {
+            "name": "proximity_lon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 180,
+                  "minimum": -180
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Proximity Lon"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GeocodeResult"
+                  },
+                  "title": "Response Search Locations V1 Locations Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/locations/reverse": {
+      "get": {
+        "summary": "Reverse Location",
+        "operationId": "reverse_location_v1_locations_reverse_get",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 90,
+              "minimum": -90,
+              "title": "Lat"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "maximum": 180,
+              "minimum": -180,
+              "title": "Lon"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeocodeResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/geocode": {
+      "get": {
+        "summary": "Legacy Geocode",
+        "operationId": "legacy_geocode_v1_geocode_get",
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 120,
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GeocodeResult"
+                  },
+                  "title": "Response Legacy Geocode V1 Geocode Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routes": {
+      "post": {
+        "summary": "Save Route",
+        "operationId": "save_route_v1_routes_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-dev-user",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRouteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedRouteResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "List Routes",
+        "operationId": "list_routes_v1_routes_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-dev-user",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SavedRouteResponse"
+                  },
+                  "title": "Response List Routes V1 Routes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routes/{route_id}": {
+      "get": {
+        "summary": "Get Route",
+        "operationId": "get_route_v1_routes__route_id__get",
+        "parameters": [
+          {
+            "name": "route_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Route Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-dev-user",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedRouteResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update Route",
+        "operationId": "update_route_v1_routes__route_id__patch",
+        "parameters": [
+          {
+            "name": "route_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Route Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-dev-user",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRouteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedRouteResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Route",
+        "operationId": "delete_route_v1_routes__route_id__delete",
+        "parameters": [
+          {
+            "name": "route_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Route Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-dev-user",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routes/{route_id}/share": {
+      "post": {
+        "summary": "Enable Share",
+        "operationId": "enable_share_v1_routes__route_id__share_post",
+        "parameters": [
+          {
+            "name": "route_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Route Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-dev-user",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Disable Share",
+        "operationId": "disable_share_v1_routes__route_id__share_delete",
+        "parameters": [
+          {
+            "name": "route_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Route Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-dev-user",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/shared/{token}": {
+      "get": {
+        "summary": "Get Shared Route",
+        "operationId": "get_shared_route_v1_shared__token__get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedRouteResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routes/{route_id}/gpx": {
+      "get": {
+        "summary": "Owner Gpx",
+        "operationId": "owner_gpx_v1_routes__route_id__gpx_get",
+        "parameters": [
+          {
+            "name": "route_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Route Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "name": "x-dev-user",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Dev-User"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/shared/{token}/gpx": {
+      "get": {
+        "summary": "Shared Gpx",
+        "operationId": "shared_gpx_v1_shared__token__gpx_get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Activity": {
+        "type": "string",
+        "enum": [
+          "running",
+          "road_biking"
+        ],
+        "title": "Activity"
+      },
+      "Coordinate": {
+        "properties": {
+          "lat": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "title": "Coordinate"
+      },
+      "DistanceQuality": {
+        "type": "string",
+        "enum": [
+          "ideal",
+          "acceptable",
+          "fallback"
+        ],
+        "title": "DistanceQuality"
+      },
+      "GenerateRouteRequest": {
+        "properties": {
+          "start": {
+            "$ref": "#/components/schemas/Coordinate"
+          },
+          "start_label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Label"
+          },
+          "activity": {
+            "$ref": "#/components/schemas/Activity"
+          },
+          "distance_m": {
+            "type": "integer",
+            "title": "Distance M"
+          },
+          "surface_preference": {
+            "$ref": "#/components/schemas/SurfacePreference"
+          },
+          "hill_preference": {
+            "$ref": "#/components/schemas/HillPreference"
+          },
+          "units": {
+            "type": "string",
+            "pattern": "^(metric|imperial)$",
+            "title": "Units",
+            "default": "metric"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "activity",
+          "distance_m",
+          "surface_preference",
+          "hill_preference"
+        ],
+        "title": "GenerateRouteRequest"
+      },
+      "GenerateRouteResponse": {
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/RouteCandidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "candidates"
+        ],
+        "title": "GenerateRouteResponse"
+      },
+      "GeocodeResult": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "primary": {
+            "type": "string",
+            "title": "Primary"
+          },
+          "secondary": {
+            "type": "string",
+            "title": "Secondary"
+          },
+          "coordinate": {
+            "$ref": "#/components/schemas/Coordinate"
+          },
+          "place_type": {
+            "type": "string",
+            "title": "Place Type",
+            "default": "place"
+          },
+          "bbox": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bbox"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "primary",
+          "secondary",
+          "coordinate"
+        ],
+        "title": "GeocodeResult"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HillPreference": {
+        "type": "string",
+        "enum": [
+          "avoid",
+          "neutral",
+          "prefer"
+        ],
+        "title": "HillPreference"
+      },
+      "ProviderQuotaStatus": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "daily_limit": {
+            "type": "number",
+            "title": "Daily Limit"
+          },
+          "daily_reserve": {
+            "type": "number",
+            "title": "Daily Reserve"
+          },
+          "estimated_daily_used": {
+            "type": "number",
+            "title": "Estimated Daily Used"
+          },
+          "estimated_daily_remaining": {
+            "type": "number",
+            "title": "Estimated Daily Remaining"
+          },
+          "minute_limit": {
+            "type": "number",
+            "title": "Minute Limit"
+          },
+          "minute_used": {
+            "type": "number",
+            "title": "Minute Used"
+          },
+          "reset_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Reset At"
+          },
+          "retry_after_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry After Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "provider",
+          "daily_limit",
+          "daily_reserve",
+          "estimated_daily_used",
+          "estimated_daily_remaining",
+          "minute_limit",
+          "minute_used",
+          "reset_at"
+        ],
+        "title": "ProviderQuotaStatus"
+      },
+      "RouteCandidate": {
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "title": "Candidate Id"
+          },
+          "generation_id": {
+            "type": "string",
+            "title": "Generation Id"
+          },
+          "activity": {
+            "$ref": "#/components/schemas/Activity"
+          },
+          "start": {
+            "$ref": "#/components/schemas/Coordinate"
+          },
+          "start_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Label"
+          },
+          "requested_distance_m": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Requested Distance M"
+          },
+          "distance_m": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Distance M"
+          },
+          "duration_s": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Duration S"
+          },
+          "ascent_m": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Ascent M",
+            "default": 0
+          },
+          "descent_m": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Descent M",
+            "default": 0
+          },
+          "geometry": {
+            "items": {
+              "$ref": "#/components/schemas/Coordinate"
+            },
+            "type": "array",
+            "title": "Geometry"
+          },
+          "handoff_waypoints": {
+            "items": {
+              "$ref": "#/components/schemas/Coordinate"
+            },
+            "type": "array",
+            "title": "Handoff Waypoints"
+          },
+          "instructions": {
+            "items": {
+              "$ref": "#/components/schemas/RouteInstruction"
+            },
+            "type": "array",
+            "title": "Instructions"
+          },
+          "surface_breakdown": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Surface Breakdown"
+          },
+          "fit_score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Fit Score"
+          },
+          "fit_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fit Reasons"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/RouteWarning"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "distance_quality": {
+            "$ref": "#/components/schemas/DistanceQuality"
+          },
+          "requested_preferences": {
+            "$ref": "#/components/schemas/RoutePreferences"
+          },
+          "applied_preferences": {
+            "$ref": "#/components/schemas/RoutePreferences"
+          },
+          "preferences_relaxed": {
+            "type": "boolean",
+            "title": "Preferences Relaxed",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "generation_id",
+          "activity",
+          "start",
+          "requested_distance_m",
+          "distance_m",
+          "duration_s",
+          "geometry",
+          "handoff_waypoints",
+          "fit_score",
+          "distance_quality",
+          "requested_preferences",
+          "applied_preferences"
+        ],
+        "title": "RouteCandidate"
+      },
+      "RouteInstruction": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "distance_m": {
+            "type": "integer",
+            "title": "Distance M",
+            "default": 0
+          },
+          "duration_s": {
+            "type": "integer",
+            "title": "Duration S",
+            "default": 0
+          },
+          "sign": {
+            "type": "integer",
+            "title": "Sign",
+            "default": 0
+          },
+          "from_index": {
+            "type": "integer",
+            "title": "From Index",
+            "default": 0
+          },
+          "to_index": {
+            "type": "integer",
+            "title": "To Index",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "RouteInstruction"
+      },
+      "RoutePreferences": {
+        "properties": {
+          "surface_preference": {
+            "$ref": "#/components/schemas/SurfacePreference"
+          },
+          "hill_preference": {
+            "$ref": "#/components/schemas/HillPreference"
+          }
+        },
+        "type": "object",
+        "required": [
+          "surface_preference",
+          "hill_preference"
+        ],
+        "title": "RoutePreferences"
+      },
+      "RouteWarning": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "RouteWarning"
+      },
+      "SaveRouteRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "surface_preference": {
+            "$ref": "#/components/schemas/SurfacePreference"
+          },
+          "hill_preference": {
+            "$ref": "#/components/schemas/HillPreference"
+          },
+          "candidate": {
+            "$ref": "#/components/schemas/RouteCandidate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "surface_preference",
+          "hill_preference",
+          "candidate"
+        ],
+        "title": "SaveRouteRequest"
+      },
+      "SavedRouteResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "activity": {
+            "$ref": "#/components/schemas/Activity"
+          },
+          "start": {
+            "$ref": "#/components/schemas/Coordinate"
+          },
+          "start_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Label"
+          },
+          "requested_distance_m": {
+            "type": "integer",
+            "title": "Requested Distance M"
+          },
+          "distance_m": {
+            "type": "integer",
+            "title": "Distance M"
+          },
+          "duration_s": {
+            "type": "integer",
+            "title": "Duration S"
+          },
+          "ascent_m": {
+            "type": "number",
+            "title": "Ascent M"
+          },
+          "descent_m": {
+            "type": "number",
+            "title": "Descent M"
+          },
+          "surface_preference": {
+            "$ref": "#/components/schemas/SurfacePreference"
+          },
+          "hill_preference": {
+            "$ref": "#/components/schemas/HillPreference"
+          },
+          "geometry": {
+            "items": {
+              "$ref": "#/components/schemas/Coordinate"
+            },
+            "type": "array",
+            "title": "Geometry"
+          },
+          "handoff_waypoints": {
+            "items": {
+              "$ref": "#/components/schemas/Coordinate"
+            },
+            "type": "array",
+            "title": "Handoff Waypoints"
+          },
+          "instructions": {
+            "items": {
+              "$ref": "#/components/schemas/RouteInstruction"
+            },
+            "type": "array",
+            "title": "Instructions"
+          },
+          "surface_breakdown": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Surface Breakdown"
+          },
+          "fit_score": {
+            "type": "integer",
+            "title": "Fit Score"
+          },
+          "fit_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fit Reasons"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/RouteWarning"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "generation_id": {
+            "type": "string",
+            "title": "Generation Id"
+          },
+          "distance_quality": {
+            "$ref": "#/components/schemas/DistanceQuality"
+          },
+          "requested_preferences": {
+            "$ref": "#/components/schemas/RoutePreferences"
+          },
+          "applied_preferences": {
+            "$ref": "#/components/schemas/RoutePreferences"
+          },
+          "preferences_relaxed": {
+            "type": "boolean",
+            "title": "Preferences Relaxed"
+          },
+          "share_enabled": {
+            "type": "boolean",
+            "title": "Share Enabled"
+          },
+          "share_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share Url"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "activity",
+          "start",
+          "start_label",
+          "requested_distance_m",
+          "distance_m",
+          "duration_s",
+          "ascent_m",
+          "descent_m",
+          "surface_preference",
+          "hill_preference",
+          "geometry",
+          "handoff_waypoints",
+          "instructions",
+          "surface_breakdown",
+          "fit_score",
+          "fit_reasons",
+          "warnings",
+          "generation_id",
+          "distance_quality",
+          "requested_preferences",
+          "applied_preferences",
+          "preferences_relaxed",
+          "share_enabled",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "SavedRouteResponse"
+      },
+      "ShareResponse": {
+        "properties": {
+          "share_url": {
+            "type": "string",
+            "title": "Share Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "share_url"
+        ],
+        "title": "ShareResponse"
+      },
+      "SurfacePreference": {
+        "type": "string",
+        "enum": [
+          "paved",
+          "mixed",
+          "trail_friendly"
+        ],
+        "title": "SurfacePreference"
+      },
+      "UpdateRouteRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "UpdateRouteRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

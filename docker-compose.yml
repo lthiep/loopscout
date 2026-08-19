@@ -1,0 +1,21 @@
+services:
+  api:
+    build: ./api
+    env_file: ./api/.env
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:////app/data/loopscout.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - api-data:/app/data
+  web:
+    build:
+      context: ./web
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "4173:80"
+    depends_on:
+      - api
+volumes:
+  api-data:
