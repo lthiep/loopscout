@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     supabase_jwt_audience: str = "authenticated"
     dev_auth_enabled: bool = False
     cors_origins: str = "http://localhost:5173"
-    public_web_url: str = "http://localhost:5173"
+    public_web_url: str = ""
     # GraphHopper free-plan safeguards. Round-trip routing costs 2 credits and
     # default geocoding costs 0.3 credits per provider request.
     graphhopper_daily_credit_limit: float = Field(

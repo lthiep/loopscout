@@ -2,6 +2,8 @@
 
 LoopScout generates practical running and road-cycling loops from a location, target distance, surface preference, and hill preference.
 
+[Open the live application](https://loopscout-blush.vercel.app)
+
 <p align="center">
   <img src="docs/screenshots/planner.png" alt="LoopScout route planner showing three generated running loops" width="900">
 </p>
@@ -27,6 +29,10 @@ LoopScout generates practical running and road-cycling loops from a location, ta
 ## Stack
 
 React, TypeScript, Vite, MapLibre, FastAPI, SQLAlchemy, Supabase, and GraphHopper.
+
+## Deployment
+
+The repository includes a Vercel Services configuration for the Vite frontend and FastAPI backend. Deploy from the repository root with `vercel --prod`. The hosted demo uses hash-based client routing, shared demo authentication, and temporary SQLite storage, so saved routes may reset. Set `DATABASE_URL` to persistent PostgreSQL and configure Supabase before treating a deployment as production.
 
 ## Run locally
 

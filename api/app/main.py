@@ -184,6 +184,17 @@ def serialize_route(route: SavedRoute) -> SavedRouteResponse:
     )
 
 
+def public_web_url(request: Request) -> str:
+    """Resolve share links from configuration or the original proxy request."""
+    if settings.public_web_url:
+        return settings.public_web_url.rstrip("/")
+    forwarded_host = request.headers.get("x-forwarded-host")
+    host = forwarded_host or request.headers.get("host", "localhost:5173")
+    forwarded_proto = request.headers.get("x-forwarded-proto")
+    scheme = forwarded_proto or request.url.scheme
+    return f"{scheme}://{host}"
+
+
 async def owned_route(route_id: str, user: CurrentUser, db: AsyncSession) -> SavedRoute:
     route = await db.scalar(
         select(SavedRoute).where(SavedRoute.id == route_id, SavedRoute.user_id == user.id)
@@ -410,6 +421,7 @@ async def delete_route(
 @app.post("/v1/routes/{route_id}/share", response_model=ShareResponse)
 async def enable_share(
     route_id: str,
+    request: Request,
     user: CurrentUser = Depends(require_user),
     db: AsyncSession = Depends(get_db),
 ) -> ShareResponse:
@@ -418,7 +430,7 @@ async def enable_share(
     route.share_enabled = True
     route.share_token_hash = hashlib.sha256(token.encode()).hexdigest()
     await db.commit()
-    return ShareResponse(share_url=f"{settings.public_web_url}/shared/{token}")
+    return ShareResponse(share_url=f"{public_web_url(request)}/shared/{token}")
 
 
 @app.delete("/v1/routes/{route_id}/share", status_code=status.HTTP_204_NO_CONTENT)
