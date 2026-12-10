@@ -41,6 +41,15 @@ def test_waypoints_sample_quarters_of_route() -> None:
     assert [round(point.lon, 3) for point in sampled] == [0.002, 0.004, 0.006]
 
 
+def test_waypoints_sample_next_vertex_when_target_is_just_past_a_vertex() -> None:
+    points = [Coordinate(lat=0, lon=index / 1000) for index in range(8)]
+    points.append(Coordinate(lat=0, lon=0.008000004))
+
+    sampled = sample_waypoints(points)
+
+    assert [point.lon for point in sampled] == [0.003, 0.005, 0.007]
+
+
 def test_activity_distance_bounds() -> None:
     with pytest.raises(ValueError):
         GenerateRouteRequest(
