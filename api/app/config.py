@@ -1,5 +1,6 @@
 from datetime import date
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -23,6 +24,7 @@ class Settings(BaseSettings):
     dev_auth_enabled: bool = False
     cors_origins: str = "http://localhost:5173"
     public_web_url: str = ""
+    public_router_mode: Literal["browser", "hash"] = "browser"
     # GraphHopper free-plan safeguards. Round-trip routing costs 2 credits and
     # default geocoding costs 0.3 credits per provider request.
     graphhopper_daily_credit_limit: float = Field(

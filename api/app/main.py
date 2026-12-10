@@ -430,7 +430,8 @@ async def enable_share(
     route.share_enabled = True
     route.share_token_hash = hashlib.sha256(token.encode()).hexdigest()
     await db.commit()
-    return ShareResponse(share_url=f"{public_web_url(request)}/shared/{token}")
+    router_prefix = "/#" if settings.public_router_mode == "hash" else ""
+    return ShareResponse(share_url=f"{public_web_url(request)}{router_prefix}/shared/{token}")
 
 
 @app.delete("/v1/routes/{route_id}/share", status_code=status.HTTP_204_NO_CONTENT)
