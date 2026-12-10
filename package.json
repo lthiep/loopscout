@@ -2,9 +2,10 @@
   "name": "loopscout",
   "private": true,
   "scripts": {
-    "dev": "npm --prefix web run dev",
-    "build": "npm --prefix web run build",
-    "generate:api": "cd api && .venv/bin/python scripts/export_openapi.py && cd ../web && npm run generate:api",
-    "test": "npm --prefix web run test"
-  }
+    "dev": "pnpm --dir web run dev",
+    "build": "pnpm --dir web run build",
+    "generate:api": "cd api && .venv/bin/python scripts/export_openapi.py && cd ../web && pnpm run generate:api",
+    "test": "pnpm --dir web run test"
+  },
+  "packageManager": "pnpm@11.11.0"
 }
