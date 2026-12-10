@@ -28,7 +28,10 @@ def sample_waypoints(points: list[Coordinate]) -> list[Coordinate]:
     target_index = 0
     for index, leg in enumerate(legs):
         walked += leg
-        while target_index < len(targets) and walked >= targets[target_index]:
+        while target_index < len(targets) and (
+            walked >= targets[target_index]
+            or math.isclose(walked, targets[target_index], rel_tol=1e-12)
+        ):
             sampled.append(points[index + 1])
             target_index += 1
     return sampled
